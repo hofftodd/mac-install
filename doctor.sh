@@ -131,6 +131,14 @@ check_dwarfstar() {
     fi
 }
 
+check_metal_toolchain() {
+    if xcrun metal --version >/dev/null 2>&1; then
+        ok "$1" "$(xcrun metal --version 2>/dev/null | head -1)"
+    else
+        missing "$1"
+    fi
+}
+
 check_modern_cli() {
     local c found=0 total=0 absent=""
     for c in rg fd bat eza fzf zoxide delta jq yq tree htop ncdu; do
@@ -178,11 +186,14 @@ install-go.sh|cmd:go:version
 install-rust.sh|cmd:rustc
 install-nodejs.sh|fn:check_node
 install-bun.sh|cmd:bun
+install-xcode.sh|app:Xcode.app
+install-metal-toolchain.sh|fn:check_metal_toolchain
 install-ollama.sh|app:Ollama.app
 install-lmstudio.sh|app:LM Studio.app
 install-llamacpp.sh|cmd:llama-cli
 install-sushi.sh|brew:sushi
 install-dwarfstar.sh|fn:check_dwarfstar
+install-omlx.sh|brew:omlx
 install-vscode.sh|app:Visual Studio Code.app
 install-cursor.sh|app:Cursor.app
 install-intellij.sh|app:IntelliJ IDEA.app

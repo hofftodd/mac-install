@@ -29,11 +29,15 @@ ITEMS=(
     "Languages|./install-nodejs.sh"
     "Languages|./install-bun.sh"
 
+    "Xcode|./install-xcode.sh"
+    "Xcode|./install-metal-toolchain.sh"
+
     "Local LLMs|./install-ollama.sh"
     "Local LLMs|./install-lmstudio.sh"
     "Local LLMs|./install-llamacpp.sh"
     "Local LLMs|./install-sushi.sh"
     "Local LLMs|./install-dwarfstar.sh"
+    "Local LLMs|./install-omlx.sh"
 
     "Editors / dev apps|./install-vscode.sh"
     "Editors / dev apps|./install-cursor.sh"

@@ -124,11 +124,19 @@ def brew_api(kind, name, path):
     checked[kind] += 1
 
 
+# Taps added with an explicit GitHub URL (`brew tap user/repo https://github.com/x/y`)
+# live in that repo, not the usual github.com/user/homebrew-repo.
+tap_repos = {}
+for _, text in scripts():
+    for m in re.finditer(r"brew tap (\S+/\S+) https://github\.com/([^/\s]+/[^/\s]+?)(?:\.git)?(?=\s)", text):
+        tap_repos[m.group(1)] = m.group(2)
+
 for name, path in sorted(formulae.items()):
     parts = name.split("/")
     if len(parts) == 3:  # user/repo/formula → github.com/user/homebrew-repo
         user, repo, formula = parts
-        url = f"https://raw.githubusercontent.com/{user}/homebrew-{repo}/HEAD/Formula/{formula}.rb"
+        gh_repo = tap_repos.get(f"{user}/{repo}", f"{user}/homebrew-{repo}")
+        url = f"https://raw.githubusercontent.com/{gh_repo}/HEAD/Formula/{formula}.rb"
         status, _ = fetch(url)
         if status != 200:
             problems.append(f"{path}: tap formula '{name}' not found ({url}, HTTP {status})")

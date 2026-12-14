@@ -131,6 +131,16 @@ check_dwarfstar() {
     fi
 }
 
+check_cursor() {
+    # Cursor is now Grok Build; earlier installs keep the Cursor.app name.
+    local path
+    if path="$(app_path "Grok Build.app")" || path="$(app_path "Cursor.app")"; then
+        ok "$1" "$(basename "$path" .app) $(app_version "$path")"
+    else
+        missing "$1"
+    fi
+}
+
 check_metal_toolchain() {
     if xcrun metal --version >/dev/null 2>&1; then
         ok "$1" "$(xcrun metal --version 2>/dev/null | head -1)"
@@ -195,7 +205,7 @@ install-sushi.sh|brew:sushi
 install-dwarfstar.sh|fn:check_dwarfstar
 install-omlx.sh|brew:omlx
 install-vscode.sh|app:Visual Studio Code.app
-install-cursor.sh|app:Cursor.app
+install-cursor.sh|fn:check_cursor
 install-intellij.sh|app:IntelliJ IDEA.app
 install-micro.sh|cmd:micro
 install-fresh.sh|cmd:fresh

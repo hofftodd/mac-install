@@ -125,7 +125,7 @@ These categories match the menu layout in `install-master.sh`.
 
 ### Editors / dev apps
 - `install-vscode.sh` — Visual Studio Code.
-- `install-cursor.sh` — Cursor AI code editor.
+- `install-cursor.sh` — Cursor AI code editor, now shipped as Grok Build (Homebrew cask `grok-build-app`; installs "Grok Build.app"). An existing Cursor.app is left alone, and `brew upgrade` moves one installed under the old `cursor` cask to the new name.
 - `install-intellij.sh` — JetBrains IntelliJ IDEA.
 - `install-micro.sh` — micro, modern terminal text editor.
 - `install-fresh.sh` — Fresh terminal text editor (`fresh-editor` formula).
